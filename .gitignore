@@ -1,2 +1,5 @@
 *.zip
 jakes_resume
+
+.venv/
+build/

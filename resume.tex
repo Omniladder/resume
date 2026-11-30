@@ -1,0 +1,229 @@
+% =============================================================================
+% Dustin O'Brien resume
+%
+% Built from the Jake Gutierrez template (MIT license,
+% https://github.com/sb2nov/resume), kept in old/LATEX/resume.tex.
+%
+% Edit the BODY (everything after \begin{document}) to change content.
+% Leave this preamble alone unless the layout itself needs to change.
+% Build and verify with: .venv/bin/python scripts/check_resume.py
+% =============================================================================
+
+\documentclass[letterpaper,11pt]{article}
+
+% ---- Packages ---------------------------------------------------------------
+\usepackage[empty]{fullpage}          % base page setup; header and footer text removed
+\usepackage{titlesec}                 % section heading style (see \titleformat below)
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}                 % bullet list spacing (itemize options in the macros)
+\usepackage[hidelinks]{hyperref}      % clickable links without boxes or colors
+\usepackage{fancyhdr}                 % page style; set to empty below
+\usepackage[english]{babel}
+\usepackage{xcolor}
+
+% ---- Page style --------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}                            % clear header
+\fancyfoot{}                          % clear footer
+\renewcommand{\headrulewidth}{0pt}    % no rule under header
+\renewcommand{\footrulewidth}{0pt}    % no rule above footer
+
+% ---- Margins -----------------------------------------------------------------
+% Widens the text block so the resume fills the page width.
+% Adjust these first if content needs to fit or spread out.
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}                       % URLs use the body font
+\raggedbottom                         % do not stretch pages to fill height
+\raggedright                          % left-aligned text, no justification
+\setlength{\tabcolsep}{0in}           % no padding inside the two-column tabular rows
+
+% ---- Section headings --------------------------------------------------------
+% Section titles are small caps with a full-width rule underneath.
+\titleformat{\section}{
+  \vspace{2pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+
+% Makes the PDF text layer extract as real Unicode, so ATS parsers read it.
+\pdfgentounicode=1
+
+% =============================================================================
+% Macros used by the body
+% =============================================================================
+
+% One bullet point. Text is set small (\small) and the bullet keeps its spacing.
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+% Section heading wrapper; called by \resumeHeader. Use \resumeHeader in the body.
+\newcommand{\styledSection}[1]{
+  \section{\textnormal{\textbf{#1}}}
+}
+
+% Entry with a bold title on the left and a date on the right, then an italic
+% line with organization/tech on the left and location on the right.
+% Args: 1 title, 2 date, 3 organization or tech line, 4 location.
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-2pt}
+}
+
+% Full-width line with no column split; wraps long text. Used for skill rows.
+% Arg: 1 the whole line (bold label and text).
+\newcommand{\resumePlainTextSubheading}[1]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{@{}p{0.97\textwidth}@{}}
+      #1 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% Project or certification line: left text (name | tech) and a right-hand date.
+% Args: 1 left text, 2 right text (date, or empty).
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-2pt}
+}
+
+% Bullet lists. The *Start / *End pairs must wrap every list in the body.
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}   % nested bullet glyph
+
+% List wrapping a set of \resumeSubheading entries (no indent, no bullet).
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-.08in}}
+
+% Indented bullet list of \resumeItem entries under a subheading.
+\newcommand{\resumeItemListStart}{\vspace{-.06in}\begin{itemize}[leftmargin=0.3in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}\vspace{-.06in}}
+
+% Section heading, e.g. \resumeHeader{Experience}. Adds space above the heading.
+\newcommand{\resumeHeader}[1]{ \vspace{-.2in} \styledSection{\textbf{#1}}}
+
+% List wrapping \resumeProjectHeading or \resumePlainTextSubheading entries.
+\newcommand{\resumeProjectHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeProjectHeadingListEnd}{\end{itemize}}
+
+% =============================================================================
+% Document
+% =============================================================================
+
+\begin{document}
+
+% HEADER: name, clearance, and contact details. Plain centered text with no
+% icons or table, so ATS parsers read it in order. Edit the lines below directly.
+\begin{center}
+  {\Large \textbf{Dustin O'Brien}}\\
+  \textit{Cloud Engineer $|$ Active Top Secret Clearance}\\[2pt]
+  \href{mailto:dustintobrien@gmail.com}{dustintobrien@gmail.com} $|$ (240) 981-0900 $|$ Alexandria, VA\\
+  \href{https://www.linkedin.com/in/dustin-o-brien-7174a4267/}{linkedin.com/in/dustin-o-brien} $|$ \href{https://github.com/Omniladder}{github.com/Omniladder} $|$ \href{https://dustintobrien.com}{dustintobrien.com}
+\end{center}
+
+% EXPERIENCE: one \resumeSubheading per job, newest first. Arguments are
+%   title, dates, company | tech stack, location.
+% Each \resumeItem is one bullet. Keep bullets to one rendered line, since two-line
+% bullets have been rejected. Lead with the action and the result.
+\resumeHeader{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      % Current role. Bullets cover COSMOS, ARR, and the commercial onboarding work.
+      {Junior Cloud Engineer}{Dec 2025 -- Present}
+      {Strategic Business Systems (SBS) $|$ AWS, TypeScript, React, PostgreSQL, GitLab CI/CD}{Chantilly, VA}
+      \resumeItemListStart
+        \resumeItem{Worked on COSMOS automated provisioning of ATO-ready AWS GovCloud and commercial accounts}
+        \resumeItem{Contributed to ARR automated IL4-to-IL5 promotion from pipeline security evidence and policy checks}
+        \resumeItem{Built about 80\% of ARR's backend: policy engine, fact ingestion, and API endpoints for its React UI}
+        \resumeItem{Delivered ARR's 12-month fixed-price contract in 5 months, well ahead of schedule}
+        \resumeItem{Built Docker-based Wiz Code and Trivy, Gitleaks, Semgrep scanners that feed ARR}
+        \resumeItem{Reworked COSMOS into one central Aurora cluster and shared VPC, EventBridge, and KMS patterns to cut costs}
+        \resumeItem{Built the commercial onboarding flow; split the UI into public login pages and a Lambda-proxy-locked app}
+        \resumeItem{Coordinated SBS's GullHacks 2026 sponsorship; speaker, judge, and recruiter}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      % Earlier summer role. Keep to two bullets so the section does not grow.
+      {Artificial Intelligence Software Intern}{Jun 2024 -- Sep 2024}
+      {Salisbury University $|$ Python, LangChain, Next.js, FastAPI, Docker, AWS}{Salisbury, MD}
+      \resumeItemListStart
+        \resumeItem{Built a RAG chatbot and markdown generator on Chesapeake salinity impacts and needs}
+        \resumeItem{Presented the research at MIT's Undergraduate Research Conference}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+% CERTIFICATIONS: one bullet per cert. Name in bold, issuer after the bar,
+% dates on the right. Renewal dates follow the source in data.json.
+\resumeHeader{Certifications}
+  \vspace{4pt}
+  \resumeItemListStart
+    \resumeItem{\textbf{AWS Certified Solutions Architect -- Associate} $|$ Amazon Web Services \hfill Nov 2026 -- Nov 2029}
+    \resumeItem{\textbf{CompTIA Security+} $|$ CompTIA, DoD 8140 compliant \hfill Nov 2026 -- Nov 2029}
+    \resumeItem{\textbf{AWS Certified Cloud Practitioner} $|$ Amazon Web Services \hfill Jul 2025 -- Nov 2029}
+  \resumeItemListEnd
+
+% PROJECTS: each \resumeProjectHeading is a project with its tech stack in
+% italics. Bullets follow the same one-line rule as experience.
+\resumeHeader{Projects}
+  \resumeProjectHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Monolith IDE} $|$ \emph{Python, FastAPI, Docker, code-server, Nginx, SQLite, Google OAuth, JWT}}{}
+      \resumeItemListStart
+        \resumeItem{Architected and led a team of three; designed the container, proxy, and auth system}
+        \resumeItem{Isolated Docker container per project running VS Code in the browser, routed by Nginx}
+        \resumeItem{Google OAuth SSO with JWT sessions; containers stop when the browser tab closes}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Attention Chess Bot} $|$ \emph{PyTorch, PySide6, PyQt, python-chess, NumPy, Pandas, scikit-learn, Matplotlib}}{}
+      \resumeItemListStart
+        \resumeItem{Attention-based transformer evaluator with Monte Carlo Tree Search move selection}
+        \resumeItem{Residual connections and pre-layer normalization for stable, GPU-accelerated training}
+        \resumeItem{92\% grandmaster game prediction accuracy from 837-feature board tensors over 6.25M games}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Chapp} $|$ \emph{Angular, TypeScript, Express, PostgreSQL, Redis, AWS Lambda, RDS, CDK, Docker, Kubernetes}}{}
+      \resumeItemListStart
+        \resumeItem{Gamified texting platform with friend streaks, achievements, and friend requests}
+        \resumeItem{Kubernetes deployment with Ingress and an HPA; GitHub Actions builds the containers}
+        \resumeItem{Serverless build on Lambda and a CDK stack with S3, CloudFront, RDS, and ElastiCache Redis}
+      \resumeItemListEnd
+  \resumeProjectHeadingListEnd
+
+% TECHNICAL SKILLS: one labeled row per category, in the old resume's layout.
+% Each row must stay on one line. Drop the least useful entry when adding one.
+\resumeHeader{Technical Skills}
+    \resumeProjectHeadingListStart
+        \resumePlainTextSubheading
+            {\small\textbf{Cloud}: AWS GovCloud, Lambda, API Gateway, DynamoDB, Aurora, RDS, VPC, KMS, EventBridge, S3, CDK}
+        \resumePlainTextSubheading
+            {\small\textbf{Technologies}: Angular, React, Express, Node.js, FastAPI, PyTorch, LangChain, PostgreSQL, Sequelize, Redis}
+        \resumePlainTextSubheading
+            {\small\textbf{Tools}: Docker, Docker Compose, Kubernetes, Linux, GitLab CI/CD, GitHub Actions, Jenkins, Wiz, Microsoft Entra ID}
+        \resumePlainTextSubheading
+            {\small\textbf{Languages}: TypeScript, Python, JavaScript, Bash, Zsh, SQL, Java, C/C++, HTML/CSS, Jinja, CloudFormation}
+    \resumeProjectHeadingListEnd
+
+% EDUCATION: school, degree, dates, and hackathon awards. Keep it short.
+\resumeHeader{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Salisbury University}{Aug 2021 -- May 2025}
+      {B.S. Computer Science \& Data Science, Minor in Mathematics}{Salisbury, MD}
+      \resumeItemListStart
+        \resumeItem{\textbf{Lambda Check} $|$ Best Financial Hack, HenHacks 2024 (Bank of America)}
+        \resumeItem{\textbf{TestifAI} $|$ Best Educational Hack and 2nd Best Overall, HackUMBC 2024}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+% End of document. Build and verify with: .venv/bin/python scripts/check_resume.py
+\end{document}
